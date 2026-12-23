@@ -26,7 +26,6 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
     > The dialog box template. This parameter is either the pointer to a null-terminated character string that specifies the name of the dialog box template or an integer value that specifies the resource identifier of the dialog box template. If the parameter specifies a `resource identifier`, its high-order word must be zero and its low-order word must contain the identifier. You can use the `MAKEINTRESOURCE` macro to create this value.
 
 - Khảo sát hàm callback `DialogFunc`:
-  - `hDlg`: đối số được truyền vào là **0x0111** (WM_COMMAND). Đây là handle giúp xử lý 
   - `a2 == 273`: đối số được truyền vào là **0x0111** (WM_COMMAND). Đây thông điệp gửi tới hộp thoại khi người dùng tương tác với một control (bấm nút, chọn menu...).  
   - `(unsigned __int16)a3`: lấy Control ID (mã định danh của control vừa phát sự kiện).
     - `0x0002 (IDCANCEL)`: ID mặc định của Windows dành cho nút *Cancel*, phím *Esc*, hoặc nút *X* đóng cửa sổ. Kích hoạt `EndDialog(hDlg, 2)` để đóng hộp thoại.
